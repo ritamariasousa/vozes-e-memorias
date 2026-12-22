@@ -167,7 +167,7 @@ function buildAudioPlayer(container, mediaItem) {
 
   // ----- Elemento <audio> real (sem autoplay, preload metadata apenas) -----
   const audioEl = document.createElement("audio");
-  audioEl.preload = "metadata";
+  audioEl.preload = "none";
   audioEl.setAttribute("aria-hidden", "true");
   if (isAvailable) {
     audioEl.src = mediaItem.caminho_ficticio;
@@ -260,11 +260,9 @@ function buildAudioPlayer(container, mediaItem) {
 
     audioEl.addEventListener("error", () => {
       wrapper.classList.add("audio-player--error");
-      if (!wrapper.querySelector(".audio-player__error-note")) {
-        const errorNote = el("p", "audio-player__pending-note audio-player__error-note");
-        errorNote.textContent = "Não foi possível carregar este áudio no momento.";
-        wrapper.appendChild(errorNote);
-      }
+      const errorNote = el("p", "audio-player__pending-note");
+      errorNote.textContent = "Não foi possível carregar este áudio no momento.";
+      wrapper.appendChild(errorNote);
       playButton.disabled = true;
     });
 
@@ -282,21 +280,16 @@ function buildAudioPlayer(container, mediaItem) {
 }
 
 /**
- * Pausa todos os áudios ativos na página (players do texto e lightbox),
- * exceto o informado. Garante a regra "apenas um áudio tocando por vez".
- * @param {HTMLAudioElement|null} [exceptAudioEl=null]
+ * Pausa todos os áudios ativos, exceto o informado.
+ * Garante a regra "apenas um player tocando por vez".
+ * @param {HTMLAudioElement} exceptAudioEl
  */
-export function pauseAllAudio(exceptAudioEl = null) {
-  const allAudios = new Set([...activeAudioPlayers, ...document.querySelectorAll("audio")]);
-  allAudios.forEach((audioEl) => {
+function pauseAllAudioExcept(exceptAudioEl) {
+  activeAudioPlayers.forEach((audioEl) => {
     if (audioEl !== exceptAudioEl && !audioEl.paused) {
       audioEl.pause();
     }
   });
-}
-
-function pauseAllAudioExcept(exceptAudioEl) {
-  pauseAllAudio(exceptAudioEl);
 }
 
 /* ============================================================
@@ -310,9 +303,8 @@ function pauseAllAudioExcept(exceptAudioEl) {
  */
 function buildVideoPlayer(container, mediaItem) {
   const mediaRef = container.dataset.mediaRef || "desconhecido";
-  // O vídeo só é renderizado se possuir youtube_id (ou caminho_ficticio) e status 'publicado'
-  const videoId = mediaItem ? mediaItem.youtube_id || mediaItem.caminho_ficticio : null;
-  const isAvailable = Boolean(videoId && mediaItem.status === "publicado");
+  // O vídeo só é renderizado se o caminho existir e o status for 'publicado'
+  const isAvailable = Boolean(mediaItem && mediaItem.caminho_ficticio && mediaItem.status === "publicado");
 
   const wrapper = el("div", "video-player");
   const frame = el("div", "video-player__frame");
@@ -320,10 +312,10 @@ function buildVideoPlayer(container, mediaItem) {
   if (isAvailable) {
     const iframe = document.createElement("iframe");
     iframe.className = "video-player__element";
-    iframe.src = `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`;
+    // Usa o ID do YouTube que você colocou no caminho_ficticio
+    iframe.src = `https://www.youtube.com/embed/${mediaItem.caminho_ficticio}?rel=0&modestbranding=1`;
     iframe.setAttribute("allowfullscreen", "true");
-    iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
-    iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture");
     iframe.style.border = "none";
     iframe.title = mediaItem.legenda_original || mediaItem.marcador_editorial || "Vídeo da reportagem";
 
@@ -366,7 +358,6 @@ function ensureModalRoot() {
   modalRoot = el("div", "document-modal");
   modalRoot.setAttribute("role", "dialog");
   modalRoot.setAttribute("aria-modal", "true");
-  modalRoot.setAttribute("aria-label", "Visualizador de documento ampliado");
   modalRoot.setAttribute("aria-hidden", "true");
   modalRoot.hidden = true;
 
@@ -500,26 +491,19 @@ function closeDocumentModal() {
  * @param {Object|null} mediaItem
  */
 function buildDocumentViewer(container, mediaItem) {
-  // Em <figure>, aplica a semântica de botão na área da imagem (.media-placeholder)
-  // para preservar a semântica nativa de <figure>/<figcaption>.
-  const trigger =
-    container.tagName === "FIGURE"
-      ? container.querySelector(".media-placeholder") || container
-      : container;
-
-  trigger.setAttribute("role", "button");
-  trigger.setAttribute("tabindex", "0");
+  container.setAttribute("role", "button");
+  container.setAttribute("tabindex", "0");
   const label = mediaItem ? `Ampliar documento — ${mediaItem.marcador_editorial}` : "Ampliar documento";
-  trigger.setAttribute("aria-label", label);
-  trigger.classList.add("js-document-viewer--ready");
+  container.setAttribute("aria-label", label);
+  container.classList.add("js-document-viewer--ready");
 
   const transcriptRefId = container.dataset.transcriptRef;
   const transcriptHtml = transcriptRefId ? document.getElementById(transcriptRefId)?.innerHTML || null : null;
 
-  const activate = () => openDocumentModal(mediaItem, transcriptHtml, trigger);
+  const activate = () => openDocumentModal(mediaItem, transcriptHtml, container);
 
-  trigger.addEventListener("click", activate);
-  trigger.addEventListener("keydown", (event) => {
+  container.addEventListener("click", activate);
+  container.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       activate();
@@ -556,3 +540,10 @@ export async function initMediaPlayers() {
     buildDocumentViewer(container, mediaItem);
   });
 }
+
+// Auto-inicialização quando este módulo é carregado via <script type="module">
+document.addEventListener("DOMContentLoaded", () => {
+  initMediaPlayers().catch((err) => {
+    console.error("[media-player] Erro ao inicializar players de mídia:", err);
+  });
+});

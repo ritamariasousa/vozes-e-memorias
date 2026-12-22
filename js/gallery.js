@@ -1,17 +1,34 @@
 /**
  * ============================================================
  * VOZES E MEMÓRIAS — Galeria filtrável + Lightbox
+ * Etapa 7
  *
- * Carrega assets/media-manifest.json e renderiza todos os itens
- * na grade da galeria, com filtros por categoria (Todos, Fotos,
- * Áudios, Vídeos e Cartas) e lightbox acessível com navegação
- * restrita ao filtro ativo.
+ * Carrega assets/media-manifest.json e renderiza todos os 25 itens
+ * na grade da galeria (capítulo 7), com filtros por categoria e
+ * um lightbox para navegação entre as fotografias.
+ *
+ * Categorias de filtro: Todos, Fotografias, Cartas, Áudios,
+ * Vídeos, Imprensa.
+ *
+ * Como "Cartas" e "Imprensa" não são campos nativos do manifesto
+ * (que usa apenas tipo: foto/audio/video), a categorização é
+ * derivada aqui, de forma explícita e documentada, a partir do id
+ * de cada item — sem alterar o arquivo-fonte do manifesto.
  * ============================================================
  */
 
-import { pauseAllAudio } from "./media-player.js";
-
 const MANIFEST_PATH = "assets/media-manifest.json";
+
+/**
+ * Mapeamento explícito de IDs que pertencem às subcategorias
+ * "carta" e "imprensa" dentro do tipo "foto". Baseado no que já
+ * foi registrado no mapa editorial (docs/02-mapa-editorial.md):
+ *  - foto-11: cartas e envelopes
+ *  - foto-12: carta com homenagem de Ângela
+ *  - foto-08: recorte de jornal (imprensa)
+ */
+const CARTA_IDS = new Set(["foto-11", "foto-12"]);
+const IMPRENSA_IDS = new Set(["foto-08"]);
 
 const TIPO_ICONS = {
   foto: "🖼",
@@ -21,8 +38,6 @@ const TIPO_ICONS = {
 
 let manifestCache = null;
 let galleryItemsData = [];
-let activeFilter = "all";
-let filteredIndices = [];
 let currentLightboxIndex = -1;
 let lastFocusedBeforeLightbox = null;
 let lightboxRoot = null;
@@ -45,17 +60,19 @@ async function loadManifest() {
 }
 
 /**
- * Deriva a categoria de filtro aplicável a um item do manifesto.
- * Quando o item possui `subcategoria` (ex.: 'carta'), ela prevalece
- * sobre `tipo` para separar cartas das demais fotografias.
+ * Deriva a(s) categoria(s) de filtro aplicáveis a um item do manifesto.
+ * Um item pode pertencer a mais de uma categoria simultaneamente
+ * (ex.: foto-11 é, ao mesmo tempo, "foto" e "carta").
  * @param {Object} item
- * @returns {string[]} lista de categorias, ex.: ['foto'], ['carta'], ['audio'] ou ['video']
+ * @returns {string[]} lista de categorias, ex.: ['foto'], ['foto', 'carta']
  */
 function resolveCategories(item) {
+  // Se o item tiver uma subcategoria (como 'carta'), a etiqueta será APENAS 'carta'
   if (item.subcategoria) {
     return [item.subcategoria];
   }
 
+  // Se não tiver subcategoria, a etiqueta será o tipo normal ('foto', 'audio' ou 'video')
   return [item.tipo];
 }
 
@@ -80,9 +97,7 @@ function createGalleryCard(item, index) {
   const thumb = document.createElement("div");
   thumb.className = `gallery__thumb gallery__thumb--${item.tipo}`;
 
-  const hasMedia = Boolean(item.caminho_ficticio || item.youtube_id);
-
-  if (item.status === "placeholder_pending" || !hasMedia) {
+  if (item.status === "placeholder_pending" || !item.caminho_ficticio) {
     thumb.classList.add("gallery__thumb--pending");
     const icon = document.createElement("span");
     icon.className = "gallery__thumb-icon";
@@ -154,32 +169,16 @@ function renderGalleryGrid(gridEl, items) {
    ============================================================ */
 
 /**
- * Atualiza o array de índices visíveis conforme o filtro ativo.
- * @param {string} filterValue
- */
-function updateFilteredIndices(filterValue) {
-  activeFilter = filterValue || "all";
-  filteredIndices = [];
-  galleryItemsData.forEach((item, index) => {
-    const categories = resolveCategories(item);
-    if (activeFilter === "all" || categories.includes(activeFilter)) {
-      filteredIndices.push(index);
-    }
-  });
-}
-
-/**
  * Aplica um filtro de categoria à grade já renderizada, ocultando
  * (via atributo hidden) os cards que não pertencem à categoria.
  * @param {HTMLElement} gridEl
  * @param {string} filterValue - 'all' | 'foto' | 'carta' | 'audio' | 'video' | 'imprensa'
  */
 function applyGalleryFilter(gridEl, filterValue) {
-  updateFilteredIndices(filterValue);
   const cards = gridEl.querySelectorAll(".gallery__item");
   cards.forEach((card) => {
     const categories = (card.dataset.categories || "").split(" ");
-    const matches = activeFilter === "all" || categories.includes(activeFilter);
+    const matches = filterValue === "all" || categories.includes(filterValue);
     card.hidden = !matches;
   });
 }
@@ -195,12 +194,8 @@ function setupGalleryFilters(filtersEl, gridEl) {
 
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      filterButtons.forEach((btn) => {
-        btn.classList.remove("is-active");
-        btn.setAttribute("aria-pressed", "false");
-      });
+      filterButtons.forEach((btn) => btn.classList.remove("is-active"));
       button.classList.add("is-active");
-      button.setAttribute("aria-pressed", "true");
       applyGalleryFilter(gridEl, button.dataset.filter);
     });
   });
@@ -290,22 +285,19 @@ function handleLightboxKeydown(event) {
     return;
   }
 
-  const targetTag = event.target?.tagName || "";
-  const isMediaControlFocused = ["AUDIO", "VIDEO", "INPUT", "TEXTAREA", "SELECT"].includes(targetTag);
-
-  if (event.key === "ArrowLeft" && !isMediaControlFocused) {
+  if (event.key === "ArrowLeft") {
     navigateLightbox(-1);
     return;
   }
 
-  if (event.key === "ArrowRight" && !isMediaControlFocused) {
+  if (event.key === "ArrowRight") {
     navigateLightbox(1);
     return;
   }
 
   if (event.key === "Tab") {
     const panel = lightboxRoot.querySelector(".lightbox__panel");
-    const focusableSelectors = 'button, [href], audio[controls], video[controls], iframe, [tabindex]:not([tabindex="-1"])';
+    const focusableSelectors = "button";
     const focusableElements = Array.from(panel.querySelectorAll(focusableSelectors));
     if (focusableElements.length === 0) return;
 
@@ -323,27 +315,6 @@ function handleLightboxKeydown(event) {
 }
 
 /**
- * Interrompe qualquer mídia em reprodução no lightbox (áudio/vídeo/iframe)
- * e limpa a área de mídia e sua posição de rolagem.
- */
-function stopLightboxMedia() {
-  if (!lightboxRoot) return;
-  const mediaArea = lightboxRoot.querySelector(".lightbox__media-area");
-  if (!mediaArea) return;
-
-  mediaArea.querySelectorAll("audio, video").forEach((mediaEl) => {
-    mediaEl.pause();
-    mediaEl.currentTime = 0;
-    mediaEl.removeAttribute("src");
-    mediaEl.load();
-  });
-
-  mediaArea.innerHTML = "";
-  mediaArea.scrollTop = 0;
-  mediaArea.scrollLeft = 0;
-}
-
-/**
  * Renderiza o conteúdo do lightbox para o item no índice informado.
  * @param {number} index
  */
@@ -351,11 +322,11 @@ function renderLightboxContent(index) {
   const item = galleryItemsData[index];
   if (!item) return;
 
-  stopLightboxMedia();
-
   const mediaArea = lightboxRoot.querySelector(".lightbox__media-area");
   const captionArea = lightboxRoot.querySelector(".lightbox__caption");
   const counterArea = lightboxRoot.querySelector(".lightbox__counter");
+
+  mediaArea.innerHTML = "";
 
   // Agora ele verifica se a mídia tem caminho_ficticio OU youtube_id
   const hasMedia = Boolean(item.caminho_ficticio || item.youtube_id);
@@ -373,38 +344,37 @@ function renderLightboxContent(index) {
     img.alt = item.legenda_original || item.marcador_editorial;
     img.className = "lightbox__image";
 
-    // 2. O GATILHO DO ZOOM
+    // 2. O GATILHO DO ZOOM: É esta função que o seu arquivo perdeu
     img.addEventListener("click", function () {
-      const zoomed = img.classList.toggle("is-zoomed");
-      if (!zoomed) {
-        mediaArea.scrollTop = 0;
-        mediaArea.scrollLeft = 0;
-      }
+      img.classList.toggle("is-zoomed");
     });
 
     mediaArea.appendChild(img);
   } else if (item.tipo === "audio") {
-    // 2. Renderiza PLAYER DE ÁUDIO responsivo (sem minWidth rígido que estoure em 360px)
+    // 2. Renderiza PLAYER DE ÁUDIO
     const audio = document.createElement("audio");
     audio.controls = true;
     audio.src = item.caminho_ficticio;
-    audio.className = "lightbox__audio";
-    audio.addEventListener("play", () => {
-      pauseAllAudio(audio);
-    });
+    audio.style.width = "100%";
+    audio.style.minWidth = "300px";
     mediaArea.appendChild(audio);
   } else if (item.tipo === "video") {
     // 3. Renderiza VÍDEO puxando a chave correta: item.youtube_id
-    pauseAllAudio();
     const iframe = document.createElement("iframe");
 
     iframe.src = `https://www.youtube.com/embed/${item.youtube_id}?rel=0`;
-    iframe.className = "lightbox__video";
 
-    iframe.setAttribute("title", item.legenda_original || item.marcador_editorial || "Vídeo da reportagem");
+    iframe.setAttribute("title", "YouTube video player");
+    iframe.setAttribute("frameborder", "0");
     iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
     iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
     iframe.setAttribute("allowfullscreen", "true");
+
+    iframe.style.width = "100%";
+    iframe.style.aspectRatio = "16/9";
+    iframe.style.minWidth = "60vw";
+    iframe.style.border = "none";
+    iframe.style.borderRadius = "8px";
 
     mediaArea.appendChild(iframe);
   }
@@ -415,14 +385,6 @@ function renderLightboxContent(index) {
     textoLegenda += " 🔍 (Toque na foto para ampliar)";
   }
   captionArea.textContent = textoLegenda;
-
-  const visibleList = filteredIndices.length > 0 ? filteredIndices : galleryItemsData.map((_, i) => i);
-  const posInFilter = visibleList.indexOf(index);
-  if (posInFilter !== -1) {
-    counterArea.textContent = `${posInFilter + 1} / ${visibleList.length}`;
-  } else {
-    counterArea.textContent = `${index + 1} / ${galleryItemsData.length}`;
-  }
 }
 
 /**
@@ -444,13 +406,11 @@ function openLightbox(index) {
 }
 
 /**
- * Fecha o lightbox, interrompe qualquer mídia ativa e devolve o foco ao elemento que o abriu.
+ * Fecha o lightbox e devolve o foco ao elemento que o abriu.
  */
 function closeLightbox() {
   if (!lightboxRoot || lightboxRoot.hidden) return;
-  stopLightboxMedia();
   lightboxRoot.hidden = true;
-  currentLightboxIndex = -1;
   document.body.classList.remove("has-lightbox-open");
 
   if (lastFocusedBeforeLightbox && typeof lastFocusedBeforeLightbox.focus === "function") {
@@ -459,20 +419,14 @@ function closeLightbox() {
 }
 
 /**
- * Navega para o item anterior/próximo dentro do lightbox respeitando o
- * filtro ativo, com comportamento circular.
+ * Navega para o item anterior/próximo dentro do lightbox, com
+ * comportamento circular (do último volta ao primeiro, e vice-versa).
  * @param {number} direction - -1 para anterior, 1 para próximo
  */
 function navigateLightbox(direction) {
   if (currentLightboxIndex === -1 || galleryItemsData.length === 0) return;
-  const visibleList = filteredIndices.length > 0 ? filteredIndices : galleryItemsData.map((_, i) => i);
-  if (visibleList.length <= 1) return;
-
-  const currentPos = visibleList.indexOf(currentLightboxIndex);
-  const basePos = currentPos === -1 ? 0 : currentPos;
-  const nextPos = (basePos + direction + visibleList.length) % visibleList.length;
-
-  currentLightboxIndex = visibleList[nextPos];
+  const total = galleryItemsData.length;
+  currentLightboxIndex = (currentLightboxIndex + direction + total) % total;
   renderLightboxContent(currentLightboxIndex);
 }
 
@@ -482,7 +436,7 @@ function navigateLightbox(direction) {
 
 /**
  * Inicializa a galeria: carrega o manifesto, renderiza a grade
- * completa e liga os filtros.
+ * completa (todos os 25 itens, mesmo pendentes) e liga os filtros.
  */
 export async function initGallery() {
   const gridEl = document.getElementById("gallery-grid");
@@ -492,7 +446,6 @@ export async function initGallery() {
 
   const manifest = await loadManifest();
   galleryItemsData = Array.isArray(manifest.midias) ? manifest.midias : [];
-  updateFilteredIndices("all");
 
   renderGalleryGrid(gridEl, galleryItemsData);
   setupGalleryFilters(filtersEl, gridEl);

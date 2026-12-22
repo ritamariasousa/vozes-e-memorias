@@ -34,154 +34,7 @@ svg,
 }
 
 /* =======================================================
-   ATÉ 639px — regra consolidada para todo o intervalo mobile
-   (vem antes dos refinamentos de 429px e 374px para manter
-   a cascata do mais amplo ao mais estreito sem conflitos)
-   ======================================================= */
-@media (max-width: 639px) {
-   .site-header__inner {
-      padding: var(--space-3) var(--page-padding-inline);
-      height: 56px;
-   }
-
-   .site-header__chapter-indicator {
-      display: none;
-   }
-
-   .reading-progress {
-      top: 56px;
-   }
-
-   .hero {
-      min-height: 92vh;
-   }
-
-   .hero__content {
-      padding: var(--space-7) var(--page-padding-inline) var(--space-8);
-   }
-
-   .chapter {
-      padding-top: var(--space-7);
-      padding-bottom: var(--space-7);
-   }
-
-   .chapter__reading-column {
-      width: 100%;
-   }
-
-   .pull-quote,
-   .lyric-quote {
-      padding: var(--space-4);
-      font-size: 1.25rem;
-   }
-
-   .timeline__list {
-      gap: var(--space-4);
-   }
-
-   .letter-viewer {
-      gap: var(--space-4);
-   }
-
-   .site-footer__inner {
-      gap: var(--space-6);
-   }
-
-   /* Vídeo: garante que o frame nunca ultrapasse a largura da tela */
-   .video-player__frame {
-      width: 100%;
-   }
-
-   .video-player__fullscreen-btn {
-      width: 32px;
-      height: 32px;
-      font-size: 0.9rem;
-   }
-}
-
-/* =======================================================
-   430px – 639px — smartphones grandes (iPhone Pro Max / Androids)
-   ======================================================= */
-@media (min-width: 430px) and (max-width: 639px) {
-   .hero__title {
-      font-size: clamp(2.25rem, 7vw, 2.75rem);
-   }
-
-   .audio-player__volume-wrapper {
-      display: flex;
-      /* a partir de 430px já cabe novamente */
-   }
-}
-
-/* =======================================================
-   ATÉ 429px — smartphones pequenos e médios (cobre 360, 375, 390 e 414px)
-   ======================================================= */
-@media (max-width: 429px) {
-   .hero {
-      min-height: 90vh;
-   }
-
-   .hero__content {
-      padding: var(--space-6) var(--page-padding-inline) var(--space-7);
-   }
-
-   .hero__title {
-      font-size: clamp(2rem, 8vw, 2.5rem);
-   }
-
-   .chapter__title {
-      font-size: clamp(1.5rem, 7vw, 1.875rem);
-   }
-
-   .audio-player__controls {
-      gap: var(--space-2);
-   }
-
-   .audio-player__time {
-      min-width: 0;
-      font-size: 0.8125rem;
-   }
-
-   .audio-player__volume-wrapper {
-      display: none;
-      /* Em telas muito estreitas, priorizamos play/progresso/tempo. */
-   }
-
-   .gallery__grid {
-      gap: var(--space-3);
-   }
-
-   .gallery__item-caption {
-      font-size: 0.8125rem;
-      -webkit-line-clamp: 2;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-   }
-
-   .lightbox__panel {
-      width: 100%;
-      max-width: 100%;
-      gap: var(--space-3);
-   }
-
-   .lightbox__image {
-      max-height: 56vh;
-   }
-
-   .document-modal__panel {
-      padding: var(--space-4);
-      max-width: 94vw;
-   }
-
-   .letter-viewer__transcript {
-      font-size: 1.125rem;
-      padding: var(--space-4);
-   }
-}
-
-/* =======================================================
-   ATÉ 374px — telas muito pequenas (320px / 360px)
+   375px — iPhone SE / telas muito pequenas
    ======================================================= */
 @media (max-width: 374px) {
    :root {
@@ -216,6 +69,157 @@ svg,
 }
 
 /* =======================================================
+   375px – 429px — faixa geral de smartphones pequenos/médios
+   (cobre 375, 390 e parte de 430)
+   ======================================================= */
+@media (min-width: 375px) and (max-width: 429px) {
+   .hero {
+      min-height: 90vh;
+   }
+
+   .hero__content {
+      padding: var(--space-6) var(--page-padding-inline) var(--space-7);
+   }
+
+   .hero__title {
+      font-size: clamp(2rem, 8vw, 2.5rem);
+   }
+
+   .chapter__title {
+      font-size: clamp(1.5rem, 7vw, 1.875rem);
+   }
+
+   .audio-player__controls {
+      gap: var(--space-2);
+   }
+
+   .audio-player__time {
+      min-width: 0;
+      font-size: 0.8125rem;
+   }
+
+   .audio-player__volume-wrapper {
+      display: none;
+      /* Em telas muito estreitas, volume some dos controles visíveis — o controle nativo do <audio>, se exposto via outro meio, permanece acessível; aqui priorizamos play/progresso/tempo. */
+   }
+
+   .gallery__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-3);
+      padding: 0 var(--space-4);
+   }
+
+   .gallery__item-caption {
+      font-size: 0.8125rem;
+      -webkit-line-clamp: 2;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+   }
+
+   .lightbox__panel {
+      max-width: 94vw;
+      gap: var(--space-3);
+   }
+
+   .lightbox__image {
+      max-height: 56vh;
+   }
+
+   .document-modal__panel {
+      padding: var(--space-4);
+      max-width: 94vw;
+   }
+
+   .letter-viewer__transcript {
+      font-size: 1.125rem;
+      padding: var(--space-4);
+   }
+}
+
+/* =======================================================
+   430px — iPhone Pro Max e Androids grandes
+   ======================================================= */
+@media (min-width: 430px) and (max-width: 639px) {
+   .hero__title {
+      font-size: clamp(2.25rem, 7vw, 2.75rem);
+   }
+
+   .gallery__grid {
+      grid-template-columns: repeat(2, 1fr);
+   }
+
+   .audio-player__volume-wrapper {
+      display: flex;
+      /* a partir de 430px já cabe novamente */
+   }
+}
+
+/* =======================================================
+   ATÉ 639px — regra consolidada para todo o intervalo mobile
+   (reforça/organiza o que já estava espalhado em styles.css
+   e interactions.css, evitando duplicidade de intenção)
+   ======================================================= */
+@media (max-width: 639px) {
+   .site-header__inner {
+      padding: var(--space-3) var(--page-padding-inline);
+      height: 56px;
+   }
+
+   .site-header__chapter-indicator {
+      display: none;
+   }
+
+   .reading-progress {
+      top: 56px;
+   }
+
+   .hero {
+      min-height: 92vh;
+   }
+
+   .chapter {
+      padding-top: var(--space-7);
+      padding-bottom: var(--space-7);
+   }
+
+   .chapter__reading-column {
+      width: 100%;
+   }
+
+   .pull-quote,
+   .lyric-quote {
+      padding: var(--space-4);
+      font-size: 1.25rem;
+   }
+
+   .timeline__list {
+      gap: var(--space-4);
+   }
+
+   .letter-viewer {
+      gap: var(--space-4);
+   }
+
+   .site-footer__inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-3);
+   }
+
+   /* Vídeo: garante que o frame nunca ultrapasse a largura da tela */
+   .video-player__frame {
+      width: 100%;
+   }
+
+   .video-player__fullscreen-btn {
+      width: 32px;
+      height: 32px;
+      font-size: 0.9rem;
+   }
+}
+
+/* =======================================================
    768px — Tablet (retrato) / iPad Mini
    ======================================================= */
 @media (min-width: 640px) and (max-width: 1023px) {
@@ -240,13 +244,9 @@ svg,
       width: min(360px, 60vw);
    }
 
-   .document-modal__panel {
-      max-width: 85vw;
-   }
-
+   .document-modal__panel,
    .lightbox__panel {
-      width: min(960px, calc(100vw - 128px));
-      max-width: calc(100vw - 128px);
+      max-width: 85vw;
    }
 
    .site-header__chapter-indicator {
@@ -269,11 +269,11 @@ svg,
    }
 
    .lightbox__nav--prev {
-      left: -56px;
+      left: calc(-1 * var(--space-8));
    }
 
    .lightbox__nav--next {
-      right: -56px;
+      right: calc(-1 * var(--space-8));
    }
 }
 
@@ -287,8 +287,7 @@ svg,
 
    .story,
    .site-header__inner,
-   .site-footer__inner,
-   .site-footer__copyright {
+   .site-footer__inner {
       max-width: 1440px;
    }
 
@@ -310,11 +309,11 @@ svg,
    }
 
    .lightbox__nav--prev {
-      left: -64px;
+      left: calc(-1 * var(--space-9));
    }
 
    .lightbox__nav--next {
-      right: -64px;
+      right: calc(-1 * var(--space-9));
    }
 }
 
@@ -325,7 +324,7 @@ svg,
 .before-after,
 .video-player__frame,
 .document-modal__image,
-.lightbox__image:not(.is-zoomed) {
+.lightbox__image {
    max-width: 100%;
 }
 

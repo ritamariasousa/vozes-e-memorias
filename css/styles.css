@@ -271,14 +271,12 @@ p {
    z-index: var(--z-index-panel);
    padding: var(--space-6) var(--space-5);
    transform: translateX(100%);
-   visibility: hidden;
-   transition: transform 250ms ease, visibility 250ms ease;
+   transition: transform 250ms ease;
    overflow-y: auto;
 }
 
 .chapter-index.is-open {
    transform: translateX(0);
-   visibility: visible;
 }
 
 .chapter-index__header {
@@ -473,6 +471,12 @@ p {
    min-width: 0;
    margin: 0 auto;
    width: 100%;
+}
+
+@media (min-width: 1024px) {
+   .chapter__reading-column {
+      width: clamp(var(--reading-column-min), 60vw, var(--reading-column-max));
+   }
 }
 
 .chapter__title {
@@ -745,7 +749,7 @@ p {
    flex-wrap: wrap;
    max-width: var(--reading-column-max);
    margin: 0 auto var(--space-6);
-   padding: 0;
+   padding: 0 var(--space-4);
 }
 
 .gallery__filter {
@@ -762,6 +766,12 @@ p {
    background-color: var(--color-green-forest);
    color: var(--color-background);
    border-color: var(--color-green-forest);
+}
+
+.gallery__grid {
+   max-width: var(--reading-column-max);
+   margin: 0 auto;
+   padding: 0 var(--space-4);
 }
 
 /* -----------------------------------------------------
@@ -784,7 +794,7 @@ p {
 }
 
 .about-author__title {
-   font-family: var(--font-display);
+   font-family: var(--font-heading);
    color: var(--color-paper);
    font-size: var(--text-body);
    font-weight: 700;
@@ -910,7 +920,7 @@ p {
 }
 
 .site-footer__back-to-top {
-   font-family: var(--font-display);
+   font-family: var(--font-heading);
    font-size: var(--text-body);
    color: var(--color-gold-aged);
    text-decoration: none;
@@ -937,7 +947,7 @@ p {
 
 .site-footer__copyright p {
    font-size: 0.85rem;
-   color: rgba(255, 255, 255, 0.78);
+   color: rgba(255, 255, 255, 0.5);
    margin: 0;
 }
 
@@ -971,4 +981,34 @@ a:focus-visible,
 button:focus-visible {
    outline: 2px solid var(--color-terracotta);
    outline-offset: 2px;
+}
+
+/* -----------------------------------------------------
+   16. RESPONSIVO — MOBILE FIRST (ajustes base aqui;
+   detalhamento completo ficará em responsive.css na
+   Etapa 5/6, se necessário)
+   ----------------------------------------------------- */
+@media (max-width: 1023px) {
+   .chapter-index {
+      width: 100%;
+   }
+}
+
+@media (max-width: 639px) {
+   .hero {
+      min-height: 92vh;
+   }
+
+   .hero__content {
+      padding: var(--space-7) var(--page-padding-inline) var(--space-8);
+   }
+
+   .pull-quote,
+   .lyric-quote {
+      padding: var(--space-5) var(--space-4);
+   }
+
+   .site-header__chapter-indicator {
+      display: none;
+   }
 }

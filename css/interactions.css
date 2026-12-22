@@ -26,8 +26,22 @@
 }
 
 /* -----------------------------------------------------
-   ÍNDICE DE CAPÍTULOS — bloqueio de scroll quando aberto
+   HEADER — estado "scrolled" (ativado via JS)
    ----------------------------------------------------- */
+.site-header.is-scrolled {
+   border-bottom-color: var(--color-divider);
+   box-shadow: var(--shadow-subtle);
+}
+
+/* -----------------------------------------------------
+   ÍNDICE DE CAPÍTULOS — estados ativos
+   ----------------------------------------------------- */
+.chapter-index__list a.is-active {
+   color: var(--color-green-forest);
+   font-weight: 600;
+   border-left-color: var(--color-terracotta);
+}
+
 body.has-index-open {
    overflow: hidden;
 }
@@ -40,8 +54,19 @@ body.has-index-open {
    grid-template-columns: repeat(2, 1fr);
    gap: var(--space-5);
    max-width: none;
-   margin: 0 auto;
-   padding: 0;
+   padding: 0 var(--page-padding-inline);
+}
+
+@media (min-width: 640px) {
+   .gallery__grid {
+      grid-template-columns: repeat(3, 1fr);
+   }
+}
+
+@media (min-width: 1024px) {
+   .gallery__grid {
+      grid-template-columns: repeat(4, 1fr);
+   }
 }
 
 .gallery__item {
@@ -135,46 +160,31 @@ body.has-index-open {
    background-color: rgba(41, 43, 39, 0.92);
 }
 
-/* 1. PAINEL PRINCIPAL */
+/* 1. PAINEL PRINCIPAL (Mantenha ou substitua para tirar o overflow que cortava a seta) */
 .lightbox__panel {
    position: relative;
    z-index: 1;
-   width: min(960px, calc(100vw - 128px));
-   max-width: 100%;
-   max-height: 85vh;
+   max-width: min(960px, 92vw);
+   max-height: 90vh;
    display: flex;
    flex-direction: column;
    align-items: center;
    gap: var(--space-4);
+   top: 25px;
 }
 
-/* 2. ÁREA DA MÍDIA (Permite rolagem vertical/horizontal apenas quando ampliada) */
+/* 2. ÁREA DA MÍDIA (Garante que a barra de rolagem só apareça na foto) */
 .lightbox__media-area {
    width: 100%;
    max-height: 75vh;
-   overflow: auto;
+   overflow-y: auto;
+   /* Permite APENAS a rolagem para baixo (vertical) */
+   overflow-x: hidden;
+   /* Remove de vez a barra de rolagem deitada */
    scrollbar-width: thin;
 }
 
-.lightbox__audio {
-   display: block;
-   margin: 0 auto;
-   width: min(480px, 100%);
-   max-width: 100%;
-   min-width: 0;
-}
-
-.lightbox__video {
-   display: block;
-   margin: 0 auto;
-   width: min(800px, 100%);
-   max-width: 100%;
-   aspect-ratio: 16 / 9;
-   border: none;
-   border-radius: var(--radius-medium);
-}
-
-/* 3. A IMAGEM NORMAL */
+/* 3. A SUA IMAGEM NORMAL CORRIGIDA */
 .lightbox__image {
    display: block;
    margin: 0 auto;
@@ -183,15 +193,19 @@ body.has-index-open {
    border-radius: var(--radius-medium);
    box-shadow: var(--shadow-media);
    cursor: zoom-in;
-   transition: width 0.25s ease, max-height 0.25s ease;
+   /* O cursor de lupa já aparece aqui */
+   transition: all 0.3s ease;
+   /* Faz o crescimento ser suave */
 }
 
-/* 4. ZOOM AMPLIADO (amplia tanto cartas verticais quanto fotos horizontais) */
+/* 4. A CLASSE NOVA QUE VOCÊ VAI ADICIONAR (O Javascript vai usar ela no clique) */
 .lightbox__image.is-zoomed {
    max-height: none;
-   max-width: none;
-   width: min(160%, 1400px);
-   height: auto;
+   /* Libera a altura para cartas compridas */
+   max-width: 100%;
+   /* Trava o tamanho máximo na largura da tela */
+   width: 100%;
+   /* Preenche todo o espaço horizontal sem vazar */
    cursor: zoom-out;
 }
 
@@ -219,7 +233,7 @@ body.has-index-open {
 
 .lightbox__close {
    position: absolute;
-   top: -44px;
+   top: calc(-1 * var(--space-7));
    right: 0;
    width: 40px;
    height: 40px;
@@ -228,7 +242,6 @@ body.has-index-open {
    display: flex;
    align-items: center;
    justify-content: center;
-   z-index: 2;
 }
 
 .lightbox__nav {
@@ -238,57 +251,39 @@ body.has-index-open {
    width: 44px;
    height: 44px;
    border-radius: 50%;
-   background-color: rgba(252, 250, 245, 0.16);
+   background-color: rgba(252, 250, 245, 0.12);
    color: var(--color-background);
    font-size: 1.25rem;
    display: flex;
    align-items: center;
    justify-content: center;
    transition: background-color 150ms ease;
-   z-index: 2;
 }
 
 .lightbox__nav:hover {
-   background-color: rgba(252, 250, 245, 0.3);
+   background-color: rgba(252, 250, 245, 0.25);
 }
 
 .lightbox__nav--prev {
-   left: -56px;
+   left: calc(-1 * var(--space-9));
 }
 
 .lightbox__nav--next {
-   right: -56px;
+   right: calc(-1 * var(--space-9));
 }
 
-@media (max-width: 639px) {
-   .lightbox {
-      padding: 60px var(--space-4) var(--space-5);
-   }
-
-   .lightbox__panel {
-      width: 100%;
-      max-width: 100%;
-   }
-
-   .lightbox__nav {
-      top: -48px;
-      transform: none;
-      width: 40px;
-      height: 40px;
-   }
-
+@media (max-width: 900px) {
    .lightbox__nav--prev {
-      left: 0;
+      left: var(--space-3);
    }
 
    .lightbox__nav--next {
-      left: 48px;
-      right: auto;
+      right: var(--space-3);
    }
 
    .lightbox__close {
-      top: -48px;
-      right: 0;
+      top: var(--space-3);
+      right: var(--space-3);
    }
 }
 
