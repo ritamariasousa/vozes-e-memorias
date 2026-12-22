@@ -45,7 +45,7 @@
     <!-- ===================================================== -->
     <!-- ÍNDICE DE CAPÍTULOS                                     -->
     <!-- ===================================================== -->
-    <nav class="chapter-index" id="chapter-index-panel" aria-label="Índice de capítulos">
+    <nav class="chapter-index" id="chapter-index-panel" aria-label="Índice de capítulos" aria-hidden="true" inert>
       <div class="chapter-index__header">
         <span>Capítulos</span>
         <button class="chapter-index__close" id="chapter-index-close" aria-label="Fechar índice">&times;</button>
@@ -70,10 +70,10 @@
     <!-- ===================================================== -->
     <!-- HERO                                                    -->
     <!-- ===================================================== -->
-    <section class="hero" id="topo" data-media-id="foto-01">
+    <section class="hero" id="topo">
       <div class="hero__media">
         <div class="media-placeholder media-placeholder--hero" data-media-ref="foto-01">
-          <img src="assets/images/foto-1-vila-conceicao.webp" />
+          <img src="assets/images/foto-1-vila-conceicao.webp" alt="Rua 16 de Julho, principal via da Vila Conceição I, em Imperatriz (MA)" />
         </div>
       </div>
       <div class="hero__overlay"></div>
@@ -118,7 +118,7 @@
           <!-- VÍDEO 1 -->
           <figure class="media-container media-container--video">
             <div class="video-player__frame">
-              <iframe class="video-player__element" src="https://www.youtube.com/embed/w2rNcd3RNwA?si=Ejk_hb0UFSb1XuoA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <iframe class="video-player__element" src="https://www.youtube.com/embed/w2rNcd3RNwA?si=Ejk_hb0UFSb1XuoA" title="Depoimento de Maria Querubina sobre o medo gerado pelas notícias no rádio durante a ocupação" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
             <figcaption class="media-caption">O medo provocado pelas notícias veiculadas no rádio gerou incertezas entre as famílias e levou muitas delas a deixar o assentamento.</figcaption>
           </figure>
@@ -139,7 +139,7 @@
           <!-- FOTO 2 -->
           <figure class="media-container media-container--photo media-container--wide" data-media-ref="foto-02">
             <div class="media-placeholder media-placeholder--photo">
-              <img src="assets/images/foto-2-manoel.webp" />
+              <img src="assets/images/foto-2-manoel.webp" alt="Seu Manoel Ferreira Cesar sentado com o rádio sobre as pernas" />
             </div>
             <figcaption class="media-caption">Manoel e sua companhia de longa data, o rádio.</figcaption>
           </figure>
@@ -152,8 +152,9 @@
 
           <!-- FOTO 3 -->
           <figure class="media-container media-container--photo" data-media-ref="foto-03">
-            <div class="media-placeholder media-placeholder--photo"></div>
-            <img src="assets/images/foto-3-manoel.webp" />
+            <div class="media-placeholder media-placeholder--photo">
+              <img src="assets/images/foto-3-manoel.webp" alt="Seu Manoel Ferreira ao lado do jumento Brilhoso, seu companheiro no trabalho na roça" />
+            </div>
             <figcaption class="media-caption">Brilhoso, o jumento e fiel companheiro de seu Manoel Ferreira na labuta diária do campo.</figcaption>
           </figure>
 
@@ -166,7 +167,7 @@
           <!-- VÍDEO 2 -->
           <figure class="media-container media-container--video">
             <div class="video-player__frame">
-              <iframe class="video-player__element" src="https://www.youtube.com/embed/BXTLhI_xo5Y?si=AC-tOLv493HyWr5w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <iframe class="video-player__element" src="https://www.youtube.com/embed/BXTLhI_xo5Y?si=AC-tOLv493HyWr5w" title="Depoimento de seu Manoel sobre a juventude e histórias vividas com o rádio" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
             <figcaption class="media-caption">Detalhes da juventude e histórias vividas por seu Manoel com o rádio, lembranças que o tempo não apagou e que ele nunca esqueceu.</figcaption>
           </figure>
@@ -190,20 +191,20 @@
           <!-- FOTO 4 — ilustração (Pinterest) -->
           <figure class="media-container media-container--photo" data-media-ref="foto-04">
             <div class="media-placeholder media-placeholder--photo">
-              <img src="assets/images/foto-4-ilustracao-de-radio.webp" />
+              <img src="assets/images/foto-4-ilustracao-de-radio.webp" alt="Ilustração de um rádio antigo" />
               <span class="media-placeholder__badge">Imagem ilustrativa</span>
             </div>
             <figcaption class="media-caption">Fonte: Pinterest</figcaption>
           </figure>
 
-          <p>Entre as lembranças que seu Manoel guarda dessa relação com o rádio está a voz de Pajeú, radialista da Rádio Palmeira dos Índios, em Alagoas, que marcou sua memória nas décadas de 1970 e 1980. Segundo ele o locutor despertava os nordestinos nas primeiras horas da madrugada, tornando-se uma presença familiar para os ouvintes daquela época.</p>
+          <p>Entre as lembranças que seu Manoel guarda dessa relação com o rádio está a voz de Pajeú, radialista da Rádio Palmeira dos Índios, em Alagoas, que marcou sua memória nas décadas de 1970 e 1980. Segundo ele, o locutor despertava os nordestinos nas primeiras horas da madrugada, tornando-se uma presença familiar para os ouvintes daquela época.</p>
 
           <p>Pajeú tinha como costume contar histórias em versos no rádio. Confira aqui um pouco da performance dele:</p>
 
           <!-- ÁUDIO 2 -->
           <div class="media-container media-container--audio js-audio-player" data-media-ref="audio-02">
             <!-- O player será injetado aqui pelo JS -->
-            <p class="media-caption">O matuto no futebol. Fonte: Youtube, Anchieta Gueiros.</p>
+            <p class="media-caption">O matuto no futebol. Fonte: YouTube, Anchieta Gueiros.</p>
           </div>
 
           <p>Ao recordar esse período, Manoel começa a cantarolar os versos de uma música que ouviu no rádio e que marcou sua vida. A melodia parece trazê-lo de volta à juventude. Com entusiasmo, ele recita um trecho da canção:</p>
@@ -219,9 +220,9 @@
           <!-- VÍDEO 3 -->
           <figure class="media-container media-container--video">
             <div class="video-player__frame">
-              <iframe class="video-player__element" src="https://www.youtube.com/embed/e6qd_0R8hTU?si=z3hIgmvd7_IFAtz8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <iframe class="video-player__element" src="https://www.youtube.com/embed/e6qd_0R8hTU?si=z3hIgmvd7_IFAtz8" title="Seu Manoel canta a música que o faz recordar sua esposa" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
-            <figcaption class="media-caption">A música que faz seu Manoel recordar seu único e verdadeiro amor: sua esposa, com quem compartilha uma vida de amor e companheirismo há cinco décadas.</figcaption>
+            <figcaption class="media-caption">A música que faz seu Manoel recordar seu único e verdadeiro amor: sua esposa, com quem compartilha uma vida de amor e companheirismo há mais de cinco décadas.</figcaption>
           </figure>
 
           <p>Assim, entre versos cantados e recordações, o rádio revela parte da história de amor de Manoel. Uma história em que a música atravessou o tempo, acompanhou o nascimento de um sentimento e permanece guardada na memória de quem encontrou, nas ondas sonoras, a trilha de sua própria vida.</p>
@@ -273,7 +274,7 @@
           <!-- FOTO 5 -->
           <figure class="media-container media-container--photo media-container--wide" data-media-ref="foto-05">
             <div class="media-placeholder media-placeholder--photo">
-              <img src="assets/images/foto-5-querubina.webp" />
+              <img src="assets/images/foto-5-querubina.webp" alt="Maria Querubina da Silva Neta sentada na sala de sua casa na Vila Conceição I" />
             </div>
             <figcaption class="media-caption">É na sala de casa que Maria Querubina revisita suas memórias e compartilha experiências vividas ao lado do rádio.</figcaption>
           </figure>
@@ -296,7 +297,7 @@
 
           <p>"Edelson Moura e Márcia ficaram conhecidos no mundo inteiro só através daquela zoada do rádio. A gente não via, mas sabia o nome deles. 'Vamos ouvir o programa da Márcia Ferreira mais o Edelson Moura'", conta.</p>
 
-          <p>Ao tentar recuperar as lembranças musicais daquele período, Querubina já não consegue recordar muitas canções. Uma delas, porém, ressurge em sua memória: Obrigada ao Homem do Campo, música do repertório sertanejo de raiz, composta pela dupla Dom e Ravel, em 1971. A canção também ficou famosa na voz da dupla sertaneja César e Paulinho, além de ter sido gravada por outros artistas, como Sérgio Reis.</p>
+          <p>Ao tentar recuperar as lembranças musicais daquele período, Querubina já não consegue recordar muitas canções. Uma delas, porém, ressurge em sua memória: Obrigado ao Homem do Campo, música do repertório sertanejo de raiz, composta pela dupla Dom e Ravel, em 1971. A canção também ficou famosa na voz da dupla sertaneja César e Paulinho, além de ter sido gravada por outros artistas, como Sérgio Reis.</p>
 
           <p>Durante a entrevista, Maria Querubina se arrisca a cantar alguns versos, enquanto relembra a época em que era mais jovem. Sua fala também revela certa mágoa ao afirmar que, naquele período, as músicas tinham letras que expressavam gratidão e reconhecimento aos trabalhadores do campo, algo que, em sua percepção, já não existe atualmente.</p>
 
@@ -372,14 +373,14 @@
           <!-- VÍDEO 4 -->
           <figure class="media-container media-container--video">
             <div class="video-player__frame">
-              <iframe class="video-player__element" src="https://www.youtube.com/embed/cJvNiVc9icE?si=mV3LhVZ5zcUWpXpi" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <iframe class="video-player__element" src="https://www.youtube.com/embed/cJvNiVc9icE?si=mV3LhVZ5zcUWpXpi" title="Depoimento de Maria Querubina sobre a luta pela terra e a importância da comunicação via rádio" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
             <figcaption class="media-caption">Histórias de quem vivenciou a luta pela terra e reconhece a importância da comunicação na formação da comunidade.</figcaption>
           </figure>
 
           <p>Assim, entre o medo provocado pelas notícias e a esperança despertada pela mobilização, o rádio ocupou um lugar importante na trajetória da Vila Conceição I. Se, em determinados momentos, suas ondas sonoras eram percebidas como uma ameaça, em outros, tornavam-se um caminho para denunciar injustiças e fazer ecoar a voz dos posseiros.</p>
 
-          <p>Atualmente, a lavradora Maria Querubina, não possui rádio em casa, divide o tempo assistindo noticiário da TV aberta e interagindo entre uma ligação e outra pelo celular. Mas afirma sentir falta de um rádio, principalmente quando vai para a mata quebrar coco, e planeja comprar um aparelho novo, para ser sua companhia no trabalho de extração da amêndoa do babaçu.</p>
+          <p>Atualmente, a lavradora Maria Querubina não possui rádio em casa e divide o tempo assistindo noticiário da TV aberta e interagindo entre uma ligação e outra pelo celular. Mas afirma sentir falta de um rádio, principalmente quando vai para a mata quebrar coco, e planeja comprar um aparelho novo, para ser sua companhia no trabalho de extração da amêndoa do babaçu.</p>
         </div>
       </article>
 
@@ -399,7 +400,7 @@
           <!-- FOTO 6 -->
           <figure class="media-container media-container--photo media-container--wide" data-media-ref="foto-06">
             <div class="media-placeholder media-placeholder--photo">
-              <img src="assets/images/foto-6-rita-na-radio-imperatriz.webp" />
+              <img src="assets/images/foto-6-rita-na-radio-imperatriz.webp" alt="Rita Maria atuando como locutora em transmissão ao vivo no Parque de Exposições Agropecuária de Imperatriz" />
             </div>
             <figcaption class="media-caption">Rita Maria, atuando como locutora em uma transmissão ao vivo no parque de Exposições Agropecuária de Imperatriz-MA. — Fonte: Acervo Pessoal</figcaption>
           </figure>
@@ -450,7 +451,7 @@
           <!-- FOTO 7 -->
           <figure class="media-container media-container--photo" data-media-ref="foto-07">
             <div class="media-placeholder media-placeholder--photo">
-              <img src="assets/images/foto-7-rita-na-mesa.webp" />
+              <img src="assets/images/foto-7-rita-na-mesa.webp" alt="Rita Maria em sua mesa de trabalho na redação da Rádio Imperatriz" />
             </div>
             <figcaption class="media-caption">Local onde escrevia e transformava as histórias em reportagens. — Fonte: Acervo Pessoal</figcaption>
           </figure>
@@ -470,9 +471,9 @@
           <!-- FOTO 8 — documento -->
           <figure class="media-container media-container--document js-document-viewer" data-media-ref="foto-08">
             <div class="media-placeholder media-placeholder--document">
-              <img src="assets/images/foto-8-jornal-escaneado-programa.webp" />
+              <img src="assets/images/foto-8-jornal-escaneado-programa.webp" alt="Recorte do Jornal O Progresso anunciando o programa De Mulher para Mulher" />
             </div>
-            <figcaption class="media-caption">Histórias que ficaram guardadas na memória e registradas nas páginas dos jornais. — Fonte: Jornal o Progresso, edição de Domingo, 25 de Abril de 1999.</figcaption>
+            <figcaption class="media-caption">Histórias que ficaram guardadas na memória e registradas nas páginas dos jornais. — Fonte: Jornal O Progresso, edição de domingo, 25 de abril de 1999.</figcaption>
           </figure>
 
           <p>O programa era ao vivo e ia ao ar aos domingos, das 13h às 15h. Depois de um ano, passei a apresentá-lo também aos sábados, no período da manhã. No sábado, ganhei um reforço maravilhoso: os locutores Valdinez Lima e Carlos Ribeiro passaram a apresentar o programa comigo.</p>
@@ -497,9 +498,9 @@
           <!-- FOTO 9 -->
           <figure class="media-container media-container--photo" data-media-ref="foto-09">
             <div class="media-placeholder media-placeholder--photo">
-              <img src="assets/images/foto-9-joana-darc.webp" />
+              <img src="assets/images/foto-9-joana-darc.webp" alt="Retrato de Joana Darc da Costa Sousa, ouvinte do programa De Mulher para Mulher" />
             </div>
-            <figcaption class="media-caption">Joana Darc, uma das ouvintes do programa De Mulher pra Mulher.</figcaption>
+            <figcaption class="media-caption">Joana Darc, uma das ouvintes do programa De Mulher para Mulher.</figcaption>
           </figure>
 
           <p>Com Joana Darc da Costa Sousa, de 75 anos, natural da cidade de Luís Gomes, Rio Grande do Norte, minha ouvinte da época da Rádio Imperatriz, criei um laço de amizade que ultrapassou a voz e o microfone.</p>
@@ -513,7 +514,7 @@
           <!-- FOTO 10 -->
           <figure class="media-container media-container--photo media-container--wide" data-media-ref="foto-10">
             <div class="media-placeholder media-placeholder--photo">
-              <img src="assets/images/foto-10-rita-e-joana-darc.webp" />
+              <img src="assets/images/foto-10-rita-e-joana-darc.webp" alt="Rita Maria conversando com Joana Darc no quintal da casa dela durante o reencontro" />
             </div>
             <figcaption class="media-caption">Um reencontro carregado de emoção, que aproximou novamente duas histórias ligadas pelo rádio: a da locutora e a da ouvinte.</figcaption>
           </figure>
@@ -530,7 +531,7 @@
           <!-- VÍDEO 5 -->
           <figure class="media-container media-container--video">
             <div class="video-player__frame">
-              <iframe class="video-player__element" src="https://www.youtube.com/embed/ioM0TMJlHsI?si=P8mAYW6yi5CDcDPe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <iframe class="video-player__element" src="https://www.youtube.com/embed/ioM0TMJlHsI?si=P8mAYW6yi5CDcDPe" title="Depoimento emocionado de Joana Darc sobre o reencontro com Rita Maria" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
             <figcaption class="media-caption">A emoção de Joana ao falar da amizade entre ouvintes e locutores mostra que o rádio vai além da informação: aproxima pessoas, ameniza a solidão e cria vínculos afetivos.</figcaption>
           </figure>
@@ -551,11 +552,11 @@
           <p>Confesso que comecei a escrever esta parte do texto tomada pela emoção, ao relembrar como, na década de 1990, o desejo de proximidade muitas vezes era traduzido em uma simples carta enviada a um programa de rádio.</p>
 
           <!-- FOTO 11 -->
-          <figure class="media-container media-container--document js-document-viewer" data-media-ref="foto-11">
+          <figure class="media-container media-container--document js-document-viewer" data-media-ref="compilado-cartas">
             <div class="media-placeholder media-placeholder--document">
-              <img src="assets/images/compilado-cartas.webp" />
+              <img src="assets/images/compilado-cartas.webp" alt="Compilado de cartas e envelopes antigos enviados por ouvintes à Rádio Imperatriz" />
             </div>
-            <figcaption class="media-caption">Palavras escritas que faziam a ponte entre o ouvinte e a locutora. - Veja mais cartas em nossa galeira no fim da reportagem</figcaption>
+            <figcaption class="media-caption">Palavras escritas que faziam a ponte entre o ouvinte e a locutora. — Veja mais cartas em nossa galeria no fim da reportagem.</figcaption>
           </figure>
 
           <p>É justo, portanto, contar essa história sobre a relação de proximidade construída entre ouvintes e locutores por meio das cartas, tendo como referência um trecho da canção gravada por Roberto Carlos, em 1965, durante a Jovem Guarda, composta pelos irmãos Antônio Ladislau da Silva e Sebastião Ladislau da Silva: "Escreva uma carta, meu amor, e diga alguma coisa, por favor". Confira a música completa, a seguir.</p>
@@ -563,7 +564,7 @@
           <!-- ÁUDIO 7 -->
           <div class="media-container media-container--audio js-audio-player" data-media-ref="audio-07">
             <!-- O player será injetado aqui pelo JS -->
-            <p class="media-caption">Fonte: Youtube.</p>
+            <p class="media-caption">Fonte: YouTube.</p>
           </div>
 
           <p>A canção, de caráter romântico, também nos remete a uma forma de comunicação que marcou a vida de muitas pessoas. Antes das mensagens instantâneas, dos aplicativos e das redes sociais, era por meio do papel, da tinta e do tempo de espera que sentimentos, notícias, pedidos e histórias chegavam às mãos de quem estava do outro lado do rádio.</p>
@@ -578,14 +579,14 @@
 
           <p>Hoje, ao reencontrar essas cartas enviadas pelos meus ouvintes, percebo que recordá-las vai além da nostalgia. É compreender a dimensão das relações interpessoais e afetivas construídas por meio do rádio e preservadas no papel, atravessando décadas.</p>
 
-          <p>Dessa relação de carinho e proximidade, guardo, em meu arquivo pessoal algumas cartas que recebi durante os anos em que estive à frente do microfone. São registros de uma época em que o rádio não apenas informava e entretinha, mas também aproximava pessoas, comunidades e histórias.</p>
+          <p>Dessa relação de carinho e proximidade, guardo, em meu arquivo pessoal, algumas cartas que recebi durante os anos em que estive à frente do microfone. São registros de uma época em que o rádio não apenas informava e entretinha, mas também aproximava pessoas, comunidades e histórias.</p>
 
-          <p>Uma delas foi escrita por Ângela Oliveira de Sousa, em 6 de agosto de 1998, do Centro do Raimundão, em Buritirana, no Maranhão. Endereçada ao programa de "Mulher Pra Mulher" apresentado por mim e os locutores Valdineis Lima e Carlos Ribeiro, a carta trazia um pedido musical e, ao mesmo tempo, uma longa lista de nomes de pessoas para quem a música deveria ser oferecida:</p>
+          <p>Uma delas foi escrita por Ângela Oliveira de Sousa, em 6 de agosto de 1998, do Centro do Raimundão, em Buritirana, no Maranhão. Endereçada ao programa "De Mulher para Mulher", apresentado por mim e pelos locutores Valdineis Lima e Carlos Ribeiro, a carta trazia um pedido musical e, ao mesmo tempo, uma longa lista de nomes de pessoas para quem a música deveria ser oferecida:</p>
 
           <!-- Visualizador de carta — transcrição Ângela -->
           <div class="letter-viewer">
             <div class="letter-viewer__image media-placeholder media-placeholder--document js-document-viewer" data-media-ref="foto-11" data-transcript-ref="transcript-angela-01">
-              <img src="assets/images/foto-12-carta-angela_frente_.webp" />
+              <img src="assets/images/foto-12-carta-angela_frente_.webp" alt="Frente da carta manuscrita enviada por Ângela Oliveira de Sousa em 6 de agosto de 1998" />
             </div>
             <blockquote class="letter-viewer__transcript" id="transcript-angela-01">
               <p>"Centro do Raimundão, Buritirana-MA, 6 de agosto de 1998.</p>
@@ -617,7 +618,7 @@
           <!-- FOTO 12 -->
           <figure class="media-container media-container--document js-document-viewer" data-media-ref="foto-12">
             <div class="media-placeholder media-placeholder--document">
-              <img src="assets/images/foto-12-carta-angela_verso_.webp" />
+              <img src="assets/images/foto-12-carta-angela_verso_.webp" alt="Verso da carta manuscrita de Ângela Oliveira de Sousa com dedicatória para Rita Maria" />
             </div>
             <figcaption class="media-caption">Cartas que marcaram minha trajetória como locutora e preservaram a memória dos laços construídos com os ouvintes da Rádio Imperatriz.</figcaption>
           </figure>
@@ -647,30 +648,29 @@
         <!-- Galeria -->
         <div class="gallery" id="gallery-container">
           <div class="gallery__filters" id="gallery-filters">
-            <button class="gallery__filter is-active" data-filter="all">Todos</button>
-            <button class="gallery__filter" data-filter="foto">Fotos</button>
-            <button class="gallery__filter" data-filter="audio">Áudios</button>
-            <button class="gallery__filter" data-filter="video">Vídeos</button>
-            <button class="gallery__filter" data-filter="carta">Cartas</button>
+            <button type="button" class="gallery__filter is-active" data-filter="all" aria-pressed="true">Todos</button>
+            <button type="button" class="gallery__filter" data-filter="foto" aria-pressed="false">Fotos</button>
+            <button type="button" class="gallery__filter" data-filter="audio" aria-pressed="false">Áudios</button>
+            <button type="button" class="gallery__filter" data-filter="video" aria-pressed="false">Vídeos</button>
+            <button type="button" class="gallery__filter" data-filter="carta" aria-pressed="false">Cartas</button>
           </div>
           <div class="gallery__grid" id="gallery-grid">
-            <p class="content-pending-note">[GRADE DE 25 ITENS — a ser renderizada dinamicamente a partir de assets/media-manifest.json — Etapa 6]</p>
+            <p class="content-pending-note">Carregando galeria de memórias…</p>
           </div>
         </div>
       </article>
     </main>
 
     <!-- SEÇÃO: SOBRE A AUTORA -->
-    <section class="about-author">
+    <section class="about-author" id="sobre-a-autora" data-chapter-title="Sobre a autora">
       <div class="about-author__inner">
         <div class="about-author__header">
-          <div class="about-author__title" id="sobre-a-autora" data-chapter-title="Sobre a autora">
-            <h2 class="chapter__title_about" id="sobre-a-aurora">Sobre a autora</h2>
+          <div class="about-author__title">
+            <h2 class="chapter__title_about">Sobre a autora</h2>
           </div>
         </div>
 
         <div class="about-author__content">
-          <!-- Lembre de colocar a foto real da Rita depois -->
           <img src="assets/images/rita-perfil.webp" alt="Foto de Rita Maria da Silva Sousa" class="about-author__photo" loading="lazy" />
 
           <div class="about-author__bio">
@@ -685,12 +685,12 @@
     <!-- ===================================================== -->
     <!-- RODAPÉ                                                  -->
     <!-- ===================================================== -->
-    <footer class="site-footer">
+    <footer class="site-footer" id="expediente" data-chapter-title="Expediente">
       <div class="site-footer__inner">
         <!-- Coluna 1: Expediente -->
         <div class="site-footer__col">
-          <div class="about-author__title" id="expediente" data-chapter-title="Expediente">
-            <h3 class="chapter__title_ex" id="expediente">Expediente</h3>
+          <div class="about-author__title">
+            <h3 class="chapter__title_ex">Expediente</h3>
           </div>
           <p>
             Trabalho sobre as memórias, vivências e relações construídas em torno do rádio na Vila Conceição I, em Imperatriz (MA), produzido a partir da escuta, observação e registro de histórias de vida que revelam a importância do rádio na formação da comunidade, na luta pela terra, na construção de vínculos afetivos e na preservação das memórias coletivas. A narrativa articula experiências individuais e coletivas, abordando aspectos de identidade, comunicação, pertencimento e resistência
@@ -746,11 +746,7 @@
       </div>
     </footer>
 
-    <!-- Scripts serão adicionados a partir da Etapa 6 -->
-    <script type="module" src="js/media-player.js"></script>
-    <script type="module" src="js/navigation.js"></script>
-    <script type="module" src="js/animations.js"></script>
-    <script type="module" src="js/gallery.js"></script>
+    <!-- Ponto de entrada único dos módulos JS -->
     <script type="module" src="js/main.js"></script>
   </body>
 </html>

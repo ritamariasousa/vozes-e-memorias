@@ -22,7 +22,7 @@ const SELECTORS = {
   indexCloseBtn: "#chapter-index-close",
   menuToggleBtn: "#menu-toggle",
   indexLinks: "#chapter-index-panel a[data-chapter]",
-  chapters: ".chapter[id]",
+  chapters: ".chapter[id], [data-chapter-title][id]",
   backToTop: ".site-footer__back-to-top, .js-back-to-top",
 };
 
@@ -137,6 +137,8 @@ function openChapterIndex() {
   if (!indexPanelEl) return;
   lastFocusedBeforeMenu = document.activeElement;
 
+  indexPanelEl.removeAttribute("inert");
+  indexPanelEl.setAttribute("aria-hidden", "false");
   indexPanelEl.classList.add("is-open");
   indexOverlayEl?.classList.add("is-visible");
   menuToggleBtn?.setAttribute("aria-expanded", "true");
@@ -155,6 +157,8 @@ function closeChapterIndex() {
   if (!indexPanelEl) return;
 
   indexPanelEl.classList.remove("is-open");
+  indexPanelEl.setAttribute("aria-hidden", "true");
+  indexPanelEl.setAttribute("inert", "");
   indexOverlayEl?.classList.remove("is-visible");
   menuToggleBtn?.setAttribute("aria-expanded", "false");
   document.body.classList.remove("has-index-open");
