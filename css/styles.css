@@ -151,6 +151,15 @@ p {
    margin-bottom: var(--space-6);
 }
 
+.media-credit {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary, #666);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 6px 0;
+  text-align: right; /* troque para left se preferir alinhado à esquerda */
+}
+
 /* -----------------------------------------------------
    4. HEADER
    ----------------------------------------------------- */
